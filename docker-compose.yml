@@ -1,0 +1,19 @@
+services:
+  # 后端服务 - 文件编码转换工具
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: encoding-converter
+    volumes:
+      # 挂载本地目录用于文件转换
+      - ./backend/data:/data
+    # 工具类服务，运行后退出
+    # 如需持续运行，可取消下面的注释
+    # command: ["--help"]
+    restart: "no"
+
+# 网络配置（如需网络服务可启用）
+# networks:
+#   default:
+#     driver: bridge

@@ -1,0 +1,98 @@
+# ========================
+# C++ 编译产物
+# ========================
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# 编译目录
+build/
+cmake-build-*/
+out/
+
+# 编译生成的可执行文件
+backend/encoding_converter
+
+# ========================
+# IDE 和编辑器
+# ========================
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# CLion / JetBrains
+.idea/
+*.iml
+
+# Visual Studio
+.vs/
+*.vcxproj.user
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+
+# Eclipse
+.project
+.cproject
+.settings/
+
+# ========================
+# 操作系统文件
+# ========================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# ========================
+# Docker
+# ========================
+# Docker 数据目录
+data/
+
+# ========================
+# 其他
+# ========================
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+
+# CMake 生成的文件
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile.cmake
+install_manifest.txt
+
+# 测试相关
+test_files/
+*.test

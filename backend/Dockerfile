@@ -1,8 +1,14 @@
 # 文件编码转换工具 Dockerfile
 # 支持 ARM64 和 AMD64 架构
 
-# 使用官方 GCC 镜像作为基础（支持多架构）
-FROM gcc:13 AS builder
+# 使用 Debian bookworm 作为构建和运行的统一基础镜像
+FROM debian:bookworm-slim AS builder
+
+# 安装编译工具
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    g++ \
+    make \
+    && rm -rf /var/lib/apt/lists/*
 
 # 设置工作目录
 WORKDIR /app
@@ -12,16 +18,19 @@ COPY CMakeLists.txt Makefile ./
 COPY include/ ./include/
 COPY src/ ./src/
 
-# 编译项目
-RUN make clean 2>/dev/null || true && make
+# 编译项目（使用静态链接 libstdc++）
+RUN make clean 2>/dev/null || true && \
+    g++ -std=c++17 -Wall -Wextra -pedantic -O2 -Iinclude \
+    -c src/encoding_converter.cpp -o src/encoding_converter.o && \
+    g++ -std=c++17 -Wall -Wextra -pedantic -O2 -Iinclude \
+    -c src/gb2312_unicode_table.cpp -o src/gb2312_unicode_table.o && \
+    g++ -std=c++17 -Wall -Wextra -pedantic -O2 -Iinclude \
+    -c src/main.cpp -o src/main.o && \
+    g++ -std=c++17 -O2 -static-libstdc++ -static-libgcc \
+    -o encoding_converter src/encoding_converter.o src/gb2312_unicode_table.o src/main.o
 
-# 使用精简的运行时镜像
+# 使用相同的运行时镜像
 FROM debian:bookworm-slim
-
-# 安装运行时依赖
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    libstdc++6 \
-    && rm -rf /var/lib/apt/lists/*
 
 # 创建工作目录
 WORKDIR /app

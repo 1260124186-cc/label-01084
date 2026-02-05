@@ -3,8 +3,8 @@
 ## How to Run
 
 ```bash
-# 1. 构建项目
-docker-compose build
+# 1.  构建并启动服务
+docker-compose up --build -d
 
 # 2. 查看帮助信息
 docker-compose run --rm backend --help
@@ -50,7 +50,7 @@ file backend/data/*.cpp backend/data/*.hpp backend/data/*.h
 
 ## 项目介绍
 
-纯C++实现的文件编码转换工具，支持GB2312与UTF-8之间的相互转换。
+xu y。
 
 ### 功能特性
 

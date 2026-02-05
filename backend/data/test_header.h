@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file test_header.h
  * @brief 测试头文件 - 编码转换测试
  * @author 测试作者

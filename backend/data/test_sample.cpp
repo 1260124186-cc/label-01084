@@ -1,4 +1,4 @@
-// 测试文件 - 编码转换测试
+﻿// 测试文件 - 编码转换测试
 // Test file - Encoding conversion test
 
 #include <iostream>

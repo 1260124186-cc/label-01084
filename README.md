@@ -3,24 +3,27 @@
 ## How to Run
 
 ```bash
-# 1. 构建并启动服务
-docker-compose up --build -d
+# 1. 构建项目
+docker-compose build
 
 # 2. 查看帮助信息
 docker-compose run --rm backend --help
 
-# 3. 转换文件示例（将文件放入 data 目录）
+# 3. 转换文件示例（将文件放入 backend/data 目录，会挂载到容器的 /data）
 # GB2312 转 UTF-8 (BOM)
-docker-compose run --rm backend 1 /data/your_directory
+docker-compose run --rm backend 1 /data
 
 # GB2312 转 UTF-8 (无BOM)
-docker-compose run --rm backend 2 /data/your_file.cpp
+docker-compose run --rm backend 2 /data/test_sample.cpp
 
 # UTF-8 (BOM) 转 UTF-8 (无BOM)
-docker-compose run --rm backend 3 /data/your_directory
+docker-compose run --rm backend 3 /data
 
 # UTF-8 (无BOM) 转 UTF-8 (BOM)
-docker-compose run --rm backend 4 /data/your_file.h
+docker-compose run --rm backend 4 /data/test_header.h
+
+# 4. 验证转换结果
+file backend/data/*.cpp backend/data/*.hpp backend/data/*.h
 ```
 
 ## Services

@@ -69,8 +69,9 @@ Desktop.ini
 # ========================
 # Docker
 # ========================
-# Docker 数据目录
+# Docker 数据目录（排除 backend/data 测试数据）
 data/
+!backend/data/
 
 # ========================
 # 其他

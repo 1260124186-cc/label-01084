@@ -270,6 +270,10 @@ ConversionResult EncodingConverter::convertFile(const std::string& inputPath,
                 result.errorMessage = "文件不是有效的UTF-8编码";
                 return result;
             }
+            if (!hasUtf8Bom(data)) {
+                result.errorMessage = "文件已经是UTF-8(无BOM)编码，无需转换";
+                return result;
+            }
             outputData = removeUtf8Bom(data);
             break;
         }
@@ -277,6 +281,10 @@ ConversionResult EncodingConverter::convertFile(const std::string& inputPath,
         case ConversionType::UTF8_NO_BOM_TO_UTF8_BOM: {
             if (!isUtf8(data)) {
                 result.errorMessage = "文件不是有效的UTF-8编码";
+                return result;
+            }
+            if (hasUtf8Bom(data)) {
+                result.errorMessage = "文件已经是UTF-8(BOM)编码，无需转换";
                 return result;
             }
             outputData = addUtf8Bom(data);

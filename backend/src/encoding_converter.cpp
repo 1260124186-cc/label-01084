@@ -243,32 +243,25 @@ ConversionResult EncodingConverter::convertFile(const std::string& inputPath,
     
     switch (type) {
         case ConversionType::GB2312_TO_UTF8_BOM: {
-            // 检查是否已经是UTF-8
+            // 检查是否已经是UTF-8，如果是则报错提示编码不匹配
             if (isUtf8(data)) {
-                if (hasUtf8Bom(data)) {
-                    // 已经是UTF-8 BOM
-                    outputData = data;
-                } else {
-                    // UTF-8无BOM，添加BOM
-                    outputData = addUtf8Bom(data);
-                }
-            } else {
-                // GB2312转UTF-8，然后添加BOM
-                auto utf8Data = gb2312ToUtf8(data);
-                outputData = addUtf8Bom(utf8Data);
+                result.errorMessage = "文件已经是UTF-8编码，不是GB2312编码，无需转换";
+                return result;
             }
+            // GB2312转UTF-8，然后添加BOM
+            auto utf8Data = gb2312ToUtf8(data);
+            outputData = addUtf8Bom(utf8Data);
             break;
         }
         
         case ConversionType::GB2312_TO_UTF8_NO_BOM: {
-            // 检查是否已经是UTF-8
+            // 检查是否已经是UTF-8，如果是则报错提示编码不匹配
             if (isUtf8(data)) {
-                // 移除BOM（如果有）
-                outputData = removeUtf8Bom(data);
-            } else {
-                // GB2312转UTF-8（不加BOM）
-                outputData = gb2312ToUtf8(data);
+                result.errorMessage = "文件已经是UTF-8编码，不是GB2312编码，无需转换";
+                return result;
             }
+            // GB2312转UTF-8（不加BOM）
+            outputData = gb2312ToUtf8(data);
             break;
         }
         

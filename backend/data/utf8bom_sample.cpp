@@ -1,4 +1,4 @@
-// UTF-8 BOM编码测试文件
+﻿// UTF-8 BOM编码测试文件
 #include <iostream>
 int main() {
     // 你好世界

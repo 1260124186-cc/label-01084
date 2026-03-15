@@ -3,24 +3,24 @@
 ## How to Run
 
 ```bash
-# 1.  构建并启动服务
-docker-compose up --build -d
+# 1. 构建服务
+docker-compose build
 
 # 2. 查看帮助信息
 docker-compose run --rm backend --help
 
 # 3. 转换文件示例（将文件放入 backend/data 目录，会挂载到容器的 /data）
-# GB2312 转 UTF-8 (BOM)
-docker-compose run --rm backend 1 /data
+# GB2312 转 UTF-8 (BOM) — 批量转换 gb2312_* 文件
+docker-compose run --rm backend 1 /data/gb2312_sample.cpp
 
 # GB2312 转 UTF-8 (无BOM)
-docker-compose run --rm backend 2 /data/test_sample.cpp
+docker-compose run --rm backend 2 /data/gb2312_header.h
 
 # UTF-8 (BOM) 转 UTF-8 (无BOM)
-docker-compose run --rm backend 3 /data
+docker-compose run --rm backend 3 /data/utf8bom_sample.cpp
 
 # UTF-8 (无BOM) 转 UTF-8 (BOM)
-docker-compose run --rm backend 4 /data/test_header.h
+docker-compose run --rm backend 4 /data/utf8nobom_header.h
 
 # 4. 验证转换结果
 file backend/data/*.cpp backend/data/*.hpp backend/data/*.h
@@ -73,9 +73,15 @@ xu y。
     ├── CMakeLists.txt          # CMake 构建配置
     ├── Makefile                # Make 构建配置
     ├── data/                   # 测试数据目录（挂载到容器 /data）
-    │   ├── test_sample.cpp     # 测试文件 - C++ 源文件
-    │   ├── test_utils.hpp      # 测试文件 - 工具头文件
-    │   └── test_header.h       # 测试文件 - 头文件
+    │   ├── gb2312_sample.cpp       # GB2312 编码 - C++ 源文件
+    │   ├── gb2312_header.h         # GB2312 编码 - 头文件
+    │   ├── gb2312_utils.hpp        # GB2312 编码 - 工具头文件
+    │   ├── utf8bom_sample.cpp      # UTF-8 BOM 编码 - C++ 源文件
+    │   ├── utf8bom_header.h        # UTF-8 BOM 编码 - 头文件
+    │   ├── utf8bom_utils.hpp       # UTF-8 BOM 编码 - 工具头文件
+    │   ├── utf8nobom_sample.cpp    # UTF-8 无BOM 编码 - C++ 源文件
+    │   ├── utf8nobom_header.h      # UTF-8 无BOM 编码 - 头文件
+    │   └── utf8nobom_utils.hpp     # UTF-8 无BOM 编码 - 工具头文件
     ├── include/
     │   ├── encoding_converter.hpp    # 编码转换器头文件
     │   └── gb2312_unicode_table.hpp  # GB2312-Unicode映射表头文件
@@ -108,11 +114,11 @@ xu y。
 ### 使用示例
 
 ```bash
-# 将 data 目录下的文件从 GB2312 转换为 UTF-8(BOM)
-docker-compose run --rm backend 1 /data
+# 将 gb2312 文件从 GB2312 转换为 UTF-8(BOM)
+docker-compose run --rm backend 1 /data/gb2312_sample.cpp
 
 # 将单个文件从 GB2312 转换为 UTF-8(无BOM)
-docker-compose run --rm backend --gb2312-to-utf8 /data/main.cpp
+docker-compose run --rm backend --gb2312-to-utf8 /data/gb2312_header.h
 
 # 非递归方式移除 UTF-8 BOM
 docker-compose run --rm backend 3 /data -n
@@ -137,14 +143,17 @@ docker-compose run --rm backend --help
 #### 3. 执行编码转换测试
 
 ```bash
-# 测试 GB2312 转 UTF-8 (BOM)
-docker-compose run --rm backend 1 /data
+# 测试1: GB2312 转 UTF-8 (BOM)
+docker-compose run --rm backend 1 /data/gb2312_sample.cpp
 
-# 测试 UTF-8 BOM 转 无BOM
-docker-compose run --rm backend 3 /data
+# 测试2: GB2312 转 UTF-8 (无BOM)
+docker-compose run --rm backend 2 /data/gb2312_header.h
 
-# 测试 UTF-8 无BOM 转 BOM
-docker-compose run --rm backend 4 /data
+# 测试3: UTF-8 BOM 转 无BOM
+docker-compose run --rm backend 3 /data/utf8bom_utils.hpp
+
+# 测试4: UTF-8 无BOM 转 BOM
+docker-compose run --rm backend 4 /data/utf8nobom_sample.cpp
 ```
 
 #### 4. 验证转换结果
@@ -154,10 +163,10 @@ docker-compose run --rm backend 4 /data
 file backend/data/*.cpp backend/data/*.hpp backend/data/*.h
 
 # 方法二：查看文件头部十六进制（BOM 标志为 EF BB BF）
-xxd backend/data/test_sample.cpp | head -1
+xxd backend/data/gb2312_sample.cpp | head -1
 
 # 方法三：直接查看文件内容确认中文显示正常
-cat backend/data/test_sample.cpp
+cat backend/data/utf8bom_sample.cpp
 ```
 
 #### 5. 结果判断标准

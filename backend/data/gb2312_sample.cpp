@@ -1,7 +1,7 @@
-// GB2312缂栫爜娴嬶拷鏂囦欢
+// GB2312编码测试文件
 #include <iostream>
 int main() {
-    // 浣犲ソ锟斤拷
-    std::cout << "涓枃娴嬶拷" << std::endl;
+    // 你好世界
+    std::cout << "中文测试" << std::endl;
     return 0;
 }

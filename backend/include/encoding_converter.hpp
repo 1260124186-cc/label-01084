@@ -41,7 +41,7 @@ public:
      * @param type 转换类型
      * @return 转换结果
      */
-    ConversionResult convertFile(const std::string& inputPath, 
+    ConversionResult convertFile(const std::string& inputPath,
                                   const std::string& outputPath,
                                   ConversionType type);
 
@@ -116,6 +116,11 @@ private:
      * Unicode码点转UTF-8字节序列
      */
     std::vector<uint8_t> unicodeToUtf8(uint32_t codepoint);
+
+    /**
+     * Unicode码点转UTF-8字节序列，直接写入目标vector
+     */
+    void unicodeToUtf8(uint32_t codepoint, std::vector<uint8_t>& output);
 };
 
 } // namespace encoding

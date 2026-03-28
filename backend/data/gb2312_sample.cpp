@@ -1,7 +1,7 @@
-// GB2312±àÂë²âÊÔÎÄ¼ş
+ï»¿// GB2312ç¼–ç æµ‹è¯•æ–‡ä»¶
 #include <iostream>
 int main() {
-    // ÄãºÃÊÀ½ç
-    std::cout << "ÖĞÎÄ²âÊÔ" << std::endl;
+    // ä½ å¥½ä¸–ç•Œ
+    std::cout << "ä¸­æ–‡æµ‹è¯•" << std::endl;
     return 0;
 }
